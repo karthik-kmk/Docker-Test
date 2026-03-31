@@ -1,0 +1,18 @@
+{
+  "uri": "/api/*",
+  "plugins": {
+    "openid-connect": {
+      "client_id": "fastapi-client",
+      "client_secret": "UctMucBkWNyiyvw31h6lyqiLH57IYvau",
+      "discovery": "http://keycloak:8080/realms/fastapi-realm/.well-known/openid-configuration",
+      "bearer_only": true,
+      "ssl_verify": false
+    }
+  },
+  "upstream": {
+    "type": "roundrobin",
+    "nodes": {
+      "fastapi_13:8000": 1
+    }
+  }
+}
